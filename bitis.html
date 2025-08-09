@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fredrika ❤️❤️❤️❤️❤️ - Flowfield Heart</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    /* Siyah geçiş ekranı */
+    #transition {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      opacity: 1; /* Fade-in başlangıcı siyah */
+      z-index: 2000;
+      transition: opacity 1s ease;
+    }
+    #transition.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #transition.fade-in {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="transition" class="fade-in"></div>
+
+  <script src='https://codepen.io/DonKarlssonSan/pen/bLGjLm.js'></script>
+  <script src="./script.js"></script>
+
+  <script>
+    // Sayfa yüklenince siyah ekranı yavaşça aç
+    window.addEventListener("load", function() {
+      const overlay = document.getElementById("transition");
+
+      // Fade-in efektinden fade-out’a geç
+      setTimeout(() => {
+        overlay.classList.remove("fade-in");
+        overlay.classList.add("fade-out");
+      }, 100); // 0.1 saniye sonra fade-out başlasın
+    });
+  </script>
+</body>
+</html>
